@@ -22,17 +22,6 @@ node_modules/
 .metals/
 metals.sbt
 
-# IntelliJ (share code style, dictionaries, templates, and plugins)
-.idea/*
-!.idea/codeStyles/
-!.idea/dictionaries/
-!.idea/fileTemplates/
-!.idea/inspectionProfiles/
-!.idea/runConfigurations/
-!.idea/externalDependencies.xml
-!.idea/file.template.settings.xml
-!.idea/vcs.xml
-
 # VSCode (share workspace settings and extensions)
 .vscode/*
 !.vscode/settings.json
