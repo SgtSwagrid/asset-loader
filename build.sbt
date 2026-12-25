@@ -28,7 +28,12 @@ lazy val root = project
       `asset-loader-tapir`,
       `asset-loader-tapir-common`.jvm(scala3),
     ),
-    ScalaUnidoc / unidoc / scalacOptions ++= Seq("-project", "Asset Loader"),
+    // sbt already names the project to Scaladoc, after its artifact, so that
+    // name is replaced: an option given twice is warned of.
+    ScalaUnidoc / unidoc / scalacOptions ~= { options =>
+      val (before, after) = options.span(_ != "-project")
+      before ++ Seq("-project", "Asset Loader") ++ after.drop(2)
+    },
   )
 
 lazy val `asset-loader` = project
