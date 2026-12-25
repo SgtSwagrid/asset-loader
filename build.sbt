@@ -17,6 +17,9 @@ lazy val root = project
       Seq[ProjectReference](`asset-loader`, `asset-loader-tapir`)) *,
   )
   .settings(
+    // The root only aggregates the others, so has nothing to publish:
+    publish / skip := true,
+
     // Scaladoc is aggregated from the JVM side alone, as the JS side would
     // only document the shared sources a second time:
     ScalaUnidoc / unidoc / unidocProjectFilter := inProjects(
