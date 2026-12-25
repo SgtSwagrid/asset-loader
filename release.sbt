@@ -1,18 +1,18 @@
 ThisBuild / description := "A simple static asset loader for Scala web servers."
-ThisBuild / homepage    := Some(url("https://alecdorrington.com/asset-loader"))
+ThisBuild / homepage    := Some(uri("https://alecdorrington.com/asset-loader"))
 
 ThisBuild / organization         := "com.alecdorrington"
 ThisBuild / organizationName     := "Alec Dorrington"
-ThisBuild / organizationHomepage := Some(url("https://alecdorrington.com"))
+ThisBuild / organizationHomepage := Some(uri("https://alecdorrington.com"))
 
 ThisBuild / versionScheme := Some("strict")
 
 ThisBuild / licenses :=
-  List("MIT" -> url("https://opensource.org/licenses/MIT"))
+  List("MIT" -> uri("https://opensource.org/licenses/MIT"))
 
 ThisBuild / developers := List(Developer(
   id = "SgtSwagrid",
   name = "Alec Dorrington",
   email = "alecdorrington@gmail.com",
-  url = url("https://github.com/SgtSwagrid"),
+  url = uri("https://github.com/SgtSwagrid"),
 ))
