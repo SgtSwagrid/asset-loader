@@ -42,6 +42,8 @@ lazy val `asset-loader` = project
   .settings(
     name          := "asset-loader",
     packagePrefix := "com.alecdorrington.assetloader",
+
+    libraryDependencies += "org.scalameta" %% "munit" % "1.3.7" % Test,
   )
 
 /**
