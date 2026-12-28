@@ -85,7 +85,7 @@ class AssetLoader private (
 
   /** The `Cache-Control` header value based on the chosen `maxAge`. */
   private lazy val cacheControl: String =
-    if maxAge <= 0 then "no-cache" else s"public, max-age=$maxAge}"
+    if maxAge <= 0 then "no-cache" else s"public, max-age=$maxAge"
 
 /** @see [[AssetLoader]] */
 object AssetLoader:
@@ -102,7 +102,7 @@ object AssetLoader:
     *   fresh for caching purposes. Set to `0` to disable caching.
     */
   def apply(assetPath: String, maxAge: Int): AssetLoader =
-    new AssetLoader(Paths.get(assetPath))
+    new AssetLoader(Paths.get(assetPath), maxAge)
 
   /**
     * Constructs a new [[AssetLoader]].
@@ -117,7 +117,10 @@ object AssetLoader:
     *   fresh for caching purposes. Set to `0` to disable caching.
     */
   def apply(assetPath: Iterable[String], maxAge: Int): AssetLoader =
-    new AssetLoader(Paths.get(assetPath.mkString("/")))
+    new AssetLoader(
+      Paths.get(assetPath.mkString("/")),
+      maxAge,
+    )
 
   /**
     * Constructs a new [[AssetLoader]].
@@ -131,4 +134,4 @@ object AssetLoader:
     *   fresh for caching purposes. Set to `0` to disable caching.
     */
   def apply(assetPath: Path, maxAge: Int): AssetLoader =
-    new AssetLoader(assetPath)
+    new AssetLoader(assetPath, maxAge)
