@@ -67,7 +67,7 @@ lazy val `asset-loader-common` = projectMatrix
 lazy val `asset-loader-tapir` = project
   .in(file("tapir/server"))
   .dependsOn(
-    `asset-loader`,
+    `asset-loader` % "compile->compile;test->test",
     `asset-loader-tapir-common`.jvm(scala3),
   )
   .settings(

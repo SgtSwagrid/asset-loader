@@ -1,7 +1,8 @@
 package com.alecdorrington.assetloader.tapir
 
-import com.alecdorrington.assetloader.AssetLoader
+import com.alecdorrington.assetloader.{Asset, AssetLoader}
 import java.nio.file.Path
+import scala.NamedTuple.DropNames
 import sttp.model.StatusCode
 import sttp.tapir.*
 
@@ -62,12 +63,19 @@ class AssetService[F[_]]
     *           Resource.make(service.start())(_.stop()).as(())
     *   ```
     */
-  final def serverEndpoint: Endpoint = publicEndpoint.serverLogicPure[F]:
+  final def serverEndpoint: Endpoint =
+    publicEndpoint.serverLogicPure[F](AssetService.serverLogic(assetLoader))
+
+  override final def api: List[Endpoint] = List(serverEndpoint)
+
+object AssetService:
+
+  def serverLogic
+    (assetLoader: AssetLoader)
+    : ((List[String], Option[String])) => Either[StatusCode, DropNames[Asset]] =
     (path, ifNoneMatch) =>
       assetLoader.getAsset(path) match
         case None => Left(StatusCode.NotFound)
         case Some(asset) if ifNoneMatch.contains(asset.eTag) =>
           Left(StatusCode.NotModified)
         case Some(asset) => Right(asset)
-
-  override final def api: List[Endpoint] = List(serverEndpoint)
