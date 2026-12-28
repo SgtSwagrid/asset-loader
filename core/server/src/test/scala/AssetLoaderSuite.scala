@@ -4,10 +4,10 @@ import java.nio.file.{Files, Path}
 import java.util.Comparator
 import munit.FunSuite
 
-class AssetLoaderSuite extends FunSuite:
+trait AssetSuite extends FunSuite:
 
   /** A directory holding one asset, cleaned up afterwards. */
-  private val assetPath = FunFixture[Path](
+  protected val assetPath = FunFixture[Path](
     setup = _ =>
       Files
         .createFile(Files.createTempDirectory("assets").resolve("asset"))
@@ -18,6 +18,8 @@ class AssetLoaderSuite extends FunSuite:
         .sorted(Comparator.reverseOrder)
         .forEach(Files.deleteIfExists(_)),
   )
+
+class AssetLoaderSuite extends AssetSuite:
 
   private def cacheControl(assetLoader: AssetLoader): Option[String] =
     assetLoader.getAsset("asset").map(_.cacheControl)
