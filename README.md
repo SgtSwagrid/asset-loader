@@ -54,16 +54,16 @@ The details will depend on your choice of web framework (e.g. [Tapir](https://ta
 ```scala
 import com.alecdorrington.assetloader.{Asset, AssetLoader}
 
-val assetLoader = AssetLoader(assetsPath = "client/src/main/resources")
+val assetLoader = AssetLoader(assetPath = "client/src/main/resources", maxAge = 3600)
 
 def handleRequest(request: Request): Response =
   if request.path.startsWith("assets/") then
-    val assetOption: Option[Asset] = assetLoader.getAsset(request.path.dropLeft(7))
+    val assetOption: Option[Asset] = assetLoader.getAsset(request.path.drop(7))
     assetOption match
       case Some(asset) => Response(asset)
       case None => Response.NotFound
   else
-    // ...
+    ???
 ```
 
 ## 📡 Server Integration 
@@ -79,6 +79,13 @@ Contributions are welcome!
 Observe the following minimal example, using [Netty](https://netty.io/) and [Cats Effect](https://typelevel.org/cats-effect/):
 
 ```scala
+import cats.effect.{IO, Resource, ResourceApp}
+import cats.syntax.all.*
+import com.alecdorrington.assetloader.tapir.AssetService
+import java.nio.file.Paths
+import sttp.tapir.*
+import sttp.tapir.server.netty.cats.NettyCatsServer
+
 object Main extends ResourceApp.Forever:
 
   val assets = AssetService[IO](
@@ -92,7 +99,7 @@ object Main extends ResourceApp.Forever:
       .flatMap: server =>
         val service = server
           .host("0.0.0.0")
-          .port("8080")
+          .port(8080)
           .addEndpoints(assets.api)
         Resource.make(service.start())(_.stop()).as(())
 ```
