@@ -77,14 +77,7 @@ lazy val `asset-loader` = project
   */
 lazy val `asset-loader-common` = projectMatrix
   .in(file("core/common"))
-  .settings(
-    name := "asset-loader-common",
-
-    // sbt resolves a matrix's sources against the working directory,
-    // so they are pinned to this build's own base:
-    sourceDirectory :=
-      (ThisBuild / baseDirectory).value / "core" / "common" / "src",
-  )
+  .settings(name := "asset-loader-common")
   .jvmPlatform(scalaVersions = Seq(scala3))
   .jsPlatform(scalaVersions = Seq(scala3))
 
@@ -109,11 +102,6 @@ lazy val `asset-loader-tapir-common` = projectMatrix
   .dependsOn(`asset-loader-common`)
   .settings(
     name := "asset-loader-tapir-common",
-
-    // sbt resolves a matrix's sources against the working directory,
-    // so they are pinned to this build's own base:
-    sourceDirectory :=
-      (ThisBuild / baseDirectory).value / "tapir" / "common" / "src",
     libraryDependencies +=
       "com.softwaremill.sttp.tapir" %% "tapir-core" % "1.14.5",
   )
